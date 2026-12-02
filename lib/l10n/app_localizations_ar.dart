@@ -1732,4 +1732,113 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get productsFilterPriceApply => 'تطبيق';
+
+  @override
+  String get homeCuratedRoutinesTitle => 'روتينات مختارة بعناية';
+
+  @override
+  String get homeCuratedRoutinesSubtitle =>
+      'راجعنا تركيبة كل منتج ومكوناته وطريقة استخدامه ومدى ملاءمته للبشرة، ثم جمعنا المنتجات الأكثر تكاملاً في روتينات واضحة.';
+
+  @override
+  String get homeMenRoutinesTitle => 'روتينات الرجال';
+
+  @override
+  String get homeMenRoutinesSubtitle =>
+      'اختر العناية الأقرب إلى احتياج وجهك، بمنتجات خفيفة وخطوات بسيطة.';
+
+  @override
+  String get homeExploreRoutine => 'اكتشف الروتين';
+
+  @override
+  String get homeBrowseAllRoutines => 'استعرض جميع الروتينات';
+
+  @override
+  String get homeSkinTypesLabel => 'أنواع البشرة:';
+
+  @override
+  String get homeMorningLabel => 'صباحاً:';
+
+  @override
+  String get homeEveningLabel => 'مساءً:';
+
+  @override
+  String get routineStepsLabel => 'خطوات الروتين';
+
+  @override
+  String get routineBenefitsLabel => 'الفوائد الرئيسية';
+
+  @override
+  String get pdpInStock => 'متوفر';
+
+  @override
+  String get pdpOutOfStock => 'غير متوفر';
+
+  @override
+  String get pdpSize => 'الحجم';
+
+  @override
+  String get pdpTexture => 'القوام';
+
+  @override
+  String get pdpFragrance => 'العطر';
+
+  @override
+  String get pdpOrigin => 'بلد المنشأ';
+
+  @override
+  String get pdpBarcode => 'الباركود';
+
+  @override
+  String get pdpSku => 'رمز المنتج';
+
+  @override
+  String get pdpSuitableForSkin => 'مناسب لأنواع البشرة';
+
+  @override
+  String get pdpConcerns => 'يستهدف مشاكل البشرة';
+
+  @override
+  String get pdpWhyKcode => 'لماذا يوصي به KCODE';
+
+  @override
+  String get pdpKeyBenefits => 'فوائد التركيبة الرئيسية';
+
+  @override
+  String get pdpSensitiveGuidance => 'إرشادات البشرة الحساسة';
+
+  @override
+  String get pdpHowToUse => 'طريقة الاستخدام';
+
+  @override
+  String get pdpIngredients => 'المكونات الكاملة';
+
+  @override
+  String get pdpSpecifications => 'المواصفات';
+
+  @override
+  String get pdpFaqs => 'الأسئلة الشائعة عن المنتج';
+
+  @override
+  String get pdpReviews => 'تقييمات العملاء';
+
+  @override
+  String get pdpNoReviewsYet => 'لا توجد تقييمات لهذا المنتج بعد.';
+
+  @override
+  String get pdpComplementaryRoutine => 'أكمل روتينك';
+
+  @override
+  String get pdpSimilarProducts => 'منتجات مشابهة';
+
+  @override
+  String get pdpAddToCart => 'أضف إلى السلة';
+
+  @override
+  String get pdpAddedToCart => 'تمت الإضافة إلى السلة';
+
+  @override
+  String pdpSoldCount(Object count) {
+    return 'تم بيع $count';
+  }
 }

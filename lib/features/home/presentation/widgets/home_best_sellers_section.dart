@@ -45,7 +45,7 @@ class HomeBestSellersSection extends StatelessWidget {
               crossAxisCount: 2,
               crossAxisSpacing: 12.w,
               mainAxisSpacing: 14.h,
-              childAspectRatio: 0.46,
+              childAspectRatio: 0.52,
             ),
             itemBuilder: (context, index) {
               final product = products[index];

@@ -2,16 +2,19 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:k_code/features/home/domain/entities/product_entity.dart';
+import 'package:k_code/features/products/presentation/views/product_details_view.dart';
 import 'package:k_code/src/config/language/locale_keys.dart';
 import 'package:k_code/src/config/res/color_manager.dart';
 import 'package:k_code/src/config/res/font_manager.dart';
 import 'package:k_code/src/config/res/text_style_extensions.dart';
+import 'package:k_code/src/core/navigation/navigator.dart';
 
 class HomeProductCardWidget extends StatelessWidget {
   final ProductEntity product;
   final bool isFavorite;
   final VoidCallback onToggleFavorite;
   final VoidCallback onAddToCart;
+  final VoidCallback? onTap;
 
   const HomeProductCardWidget({
     super.key,
@@ -19,11 +22,14 @@ class HomeProductCardWidget extends StatelessWidget {
     required this.isFavorite,
     required this.onToggleFavorite,
     required this.onAddToCart,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: onTap ?? () => Go.to(ProductDetailsView(productId: product.id)),
+      child: Container(
       decoration: BoxDecoration(
         color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(14.r),
@@ -185,6 +191,7 @@ class HomeProductCardWidget extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

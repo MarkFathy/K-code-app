@@ -11,6 +11,7 @@ import 'package:k_code/src/config/res/font_manager.dart';
 import 'package:k_code/src/config/res/text_style_extensions.dart';
 import 'package:k_code/src/core/enums/logic_enum.dart';
 import 'package:k_code/src/core/widgets/app_scaffold.dart';
+import 'package:k_code/src/core/widgets/app_shimmer.dart';
 import 'package:k_code/src/core/widgets/state_builder_widget.dart';
 
 class FavoritesView extends StatelessWidget {
@@ -58,12 +59,7 @@ class FavoritesView extends StatelessWidget {
               Expanded(
                 child: StateBuilderWidget(
                   requestState: _mapStatus(state.status),
-                  onLoading: () => Center(
-                    child: CircularProgressIndicator(
-                      color: AppColors.berryColor,
-                      strokeWidth: 2.4.w,
-                    ),
-                  ),
+                  onLoading: () => AppShimmer.productsGrid(),
                   onLoaded: () => state.products.isEmpty
                       ? _buildEmpty()
                       : _buildGrid(context, state.products, cubit),
@@ -90,7 +86,7 @@ class FavoritesView extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: 12.w,
         mainAxisSpacing: 14.h,
-        childAspectRatio: 0.46,
+        childAspectRatio: 0.52,
       ),
       itemBuilder: (context, index) {
         final product = products[index];

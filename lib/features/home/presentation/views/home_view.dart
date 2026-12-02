@@ -17,6 +17,7 @@ import 'package:k_code/features/home/presentation/widgets/home_footer_widget.dar
 import 'package:k_code/features/home/presentation/widgets/home_hero_banner_widget.dart';
 import 'package:k_code/features/home/presentation/widgets/home_newsletter_widget.dart';
 import 'package:k_code/features/home/presentation/widgets/home_promo_banner_widget.dart';
+import 'package:k_code/features/home/presentation/widgets/home_routines_section.dart';
 import 'package:k_code/features/home/presentation/widgets/home_search_bar_widget.dart';
 import 'package:k_code/features/home/presentation/widgets/home_shimmer_widget.dart';
 import 'package:k_code/features/products/presentation/views/products_view.dart';
@@ -27,9 +28,10 @@ import 'package:k_code/src/config/res/font_manager.dart';
 import 'package:k_code/src/config/res/text_style_extensions.dart';
 import 'package:k_code/src/core/navigation/navigator.dart';
 import 'package:k_code/src/core/widgets/app_scaffold.dart';
+import 'package:k_code/src/core/widgets/buttons/scroll_to_top_button.dart';
 import 'package:k_code/src/core/widgets/state_builder_widget.dart';
 
-class HomeView extends StatelessWidget {
+class HomeView extends StatefulWidget {
   final VoidCallback? onCartTap;
   final VoidCallback? onWishlistTap;
   final VoidCallback? onProfileTap;
@@ -42,25 +44,42 @@ class HomeView extends StatelessWidget {
   });
 
   @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  late final ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<HomeCubit>(),
       child: AppScaffold(
         backgroundColor: AppColors.canvasColor,
         safeTop: true,
+        floatingActionButton: ScrollToTopButton(controller: _scrollController),
         body: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
             return SingleChildScrollView(
+              controller: _scrollController,
               physics: const BouncingScrollPhysics(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   HomeAnnouncementBarWidget(text: state.announcementText),
-                  HomeAppBarWidget(
-                    onCartTap: onCartTap,
-                    onWishlistTap: onWishlistTap,
-                    onProfileTap: onProfileTap,
-                  ),
+                  const HomeAppBarWidget(),
                   const HomeSearchBarWidget(),
                   const HomeHeroBannerWidget(),
                   StateBuilderWidget(
@@ -111,6 +130,19 @@ class HomeView extends StatelessWidget {
             const HomePromoBannerWidget(),
             24.szH,
             HomeBrandsSection(brands: state.brands),
+            24.szH,
+            HomeRoutinesSection(
+              title: LocaleKeys.homeCuratedRoutinesTitle,
+              subtitle: LocaleKeys.homeCuratedRoutinesSubtitle,
+              routines: state.presetRoutines,
+            ),
+            24.szH,
+            HomeRoutinesSection(
+              title: LocaleKeys.homeMenRoutinesTitle,
+              subtitle: LocaleKeys.homeMenRoutinesSubtitle,
+              routines: state.menRoutines,
+              isMenSection: true,
+            ),
             24.szH,
             const HomeFeaturesSection(),
             24.szH,

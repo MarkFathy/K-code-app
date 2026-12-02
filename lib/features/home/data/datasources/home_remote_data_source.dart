@@ -1,6 +1,7 @@
 import 'package:k_code/features/home/data/models/brand_model.dart';
 import 'package:k_code/features/home/data/models/category_model.dart';
 import 'package:k_code/features/home/data/models/faq_model.dart';
+import 'package:k_code/features/home/data/models/preset_routine_model.dart';
 import 'package:k_code/features/home/data/models/product_model.dart';
 import 'package:k_code/src/core/network/api_endpoints.dart';
 import 'package:k_code/src/core/network/network_request.dart';
@@ -21,6 +22,12 @@ abstract class HomeRemoteDataSource {
   Future<ResponseModel<String>> getAnnouncement();
 
   Future<ResponseModel<dynamic>> subscribeNewsletter(String email);
+
+  Future<ResponseModel<List<PresetRoutineModel>>> getPresetRoutines();
+
+  Future<ResponseModel<List<PresetRoutineModel>>> getMenPresetRoutines();
+
+  Future<ResponseModel<PresetRoutineModel?>> getPresetRoutineDetail(String slug);
 }
 
 class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
@@ -110,6 +117,56 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
       (data) => _extractList(data, 'faqs')
           .map((e) => FaqModel.fromJson(e))
           .toList(),
+    );
+  }
+
+  @override
+  Future<ResponseModel<List<PresetRoutineModel>>> getPresetRoutines() async {
+    final request = NetworkRequest(
+      path: ApiEndpoints.presetRoutines,
+      method: RequestMethod.get,
+    );
+
+    final response = await networkService.callApi(request);
+    return ResponseModel.fromJson(
+      response,
+      (data) => _extractList(data, 'routines')
+          .map((e) => PresetRoutineModel.fromJson(e))
+          .toList(),
+    );
+  }
+
+  @override
+  Future<ResponseModel<List<PresetRoutineModel>>> getMenPresetRoutines() async {
+    final request = NetworkRequest(
+      path: ApiEndpoints.menPresetRoutines,
+      method: RequestMethod.get,
+    );
+
+    final response = await networkService.callApi(request);
+    return ResponseModel.fromJson(
+      response,
+      (data) => _extractList(data, 'routines')
+          .map((e) => PresetRoutineModel.fromJson(e))
+          .toList(),
+    );
+  }
+
+  @override
+  Future<ResponseModel<PresetRoutineModel?>> getPresetRoutineDetail(
+    String slug,
+  ) async {
+    final request = NetworkRequest(
+      path: '${ApiEndpoints.presetRoutines}/$slug',
+      method: RequestMethod.get,
+    );
+
+    final response = await networkService.callApi(request);
+    return ResponseModel.fromJson(
+      response,
+      (data) => data is Map<String, dynamic>
+          ? PresetRoutineModel.fromJson(data)
+          : null,
     );
   }
 

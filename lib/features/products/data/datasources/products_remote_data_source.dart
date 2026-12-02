@@ -1,4 +1,5 @@
 import 'package:k_code/features/home/data/models/product_model.dart';
+import 'package:k_code/features/products/data/models/product_details_model.dart';
 import 'package:k_code/features/products/domain/entities/paginated_products_entity.dart';
 import 'package:k_code/features/products/domain/entities/product_filter_entity.dart';
 import 'package:k_code/src/core/network/api_endpoints.dart';
@@ -11,6 +12,8 @@ abstract class ProductsRemoteDataSource {
     ProductFilterEntity filter, {
     int page = 1,
   });
+
+  Future<ResponseModel<ProductDetailsModel?>> getProductDetails(int productId);
 }
 
 class ProductsRemoteDataSourceImpl implements ProductsRemoteDataSource {
@@ -49,6 +52,24 @@ class ProductsRemoteDataSourceImpl implements ProductsRemoteDataSource {
         currentPage: currentPage,
         lastPage: lastPage,
       ),
+    );
+  }
+
+  @override
+  Future<ResponseModel<ProductDetailsModel?>> getProductDetails(
+    int productId,
+  ) async {
+    final request = NetworkRequest(
+      path: '${ApiEndpoints.products}/$productId',
+      method: RequestMethod.get,
+    );
+
+    final response = await networkService.callApi(request);
+    return ResponseModel.fromJson(
+      response,
+      (data) => data is Map<String, dynamic>
+          ? ProductDetailsModel.fromJson(data)
+          : null,
     );
   }
 

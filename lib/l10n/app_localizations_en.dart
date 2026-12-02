@@ -1740,4 +1740,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get productsFilterPriceApply => 'Apply';
+
+  @override
+  String get homeCuratedRoutinesTitle => 'Carefully Selected Routines';
+
+  @override
+  String get homeCuratedRoutinesSubtitle =>
+      'We reviewed every product\'s formula, ingredients, usage, and skin suitability, then grouped the most complementary products into clear routines.';
+
+  @override
+  String get homeMenRoutinesTitle => 'Men\'s Routines';
+
+  @override
+  String get homeMenRoutinesSubtitle =>
+      'Choose the care closest to your face\'s needs, with lightweight products and simple steps.';
+
+  @override
+  String get homeExploreRoutine => 'Explore Routine';
+
+  @override
+  String get homeBrowseAllRoutines => 'Browse All Routines';
+
+  @override
+  String get homeSkinTypesLabel => 'Skin types:';
+
+  @override
+  String get homeMorningLabel => 'Morning:';
+
+  @override
+  String get homeEveningLabel => 'Evening:';
+
+  @override
+  String get routineStepsLabel => 'Routine Steps';
+
+  @override
+  String get routineBenefitsLabel => 'Key Benefits';
+
+  @override
+  String get pdpInStock => 'In Stock';
+
+  @override
+  String get pdpOutOfStock => 'Out of Stock';
+
+  @override
+  String get pdpSize => 'Size';
+
+  @override
+  String get pdpTexture => 'Texture';
+
+  @override
+  String get pdpFragrance => 'Fragrance';
+
+  @override
+  String get pdpOrigin => 'Origin';
+
+  @override
+  String get pdpBarcode => 'Barcode';
+
+  @override
+  String get pdpSku => 'SKU';
+
+  @override
+  String get pdpSuitableForSkin => 'Suitable Skin Types';
+
+  @override
+  String get pdpConcerns => 'Targeted Concerns';
+
+  @override
+  String get pdpWhyKcode => 'Why KCODE Recommends It';
+
+  @override
+  String get pdpKeyBenefits => 'Key Formula Benefits';
+
+  @override
+  String get pdpSensitiveGuidance => 'Sensitive Skin Guidance';
+
+  @override
+  String get pdpHowToUse => 'How to Use';
+
+  @override
+  String get pdpIngredients => 'Full Ingredients';
+
+  @override
+  String get pdpSpecifications => 'Specifications';
+
+  @override
+  String get pdpFaqs => 'Product FAQs';
+
+  @override
+  String get pdpReviews => 'Customer Reviews';
+
+  @override
+  String get pdpNoReviewsYet => 'No reviews yet for this product.';
+
+  @override
+  String get pdpComplementaryRoutine => 'Complete Your Routine';
+
+  @override
+  String get pdpSimilarProducts => 'Similar Products';
+
+  @override
+  String get pdpAddToCart => 'Add to Cart';
+
+  @override
+  String get pdpAddedToCart => 'Added to cart';
+
+  @override
+  String pdpSoldCount(Object count) {
+    return '$count sold';
+  }
 }

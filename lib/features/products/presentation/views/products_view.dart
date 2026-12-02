@@ -17,6 +17,8 @@ import 'package:k_code/src/config/res/font_manager.dart';
 import 'package:k_code/src/config/res/text_style_extensions.dart';
 import 'package:k_code/src/core/navigation/navigator.dart';
 import 'package:k_code/src/core/widgets/app_scaffold.dart';
+import 'package:k_code/src/core/widgets/app_shimmer.dart';
+import 'package:k_code/src/core/widgets/buttons/scroll_to_top_button.dart';
 
 class ProductsView extends StatefulWidget {
   const ProductsView({super.key});
@@ -29,7 +31,6 @@ class _ProductsViewState extends State<ProductsView> {
   late final TextEditingController _searchController;
   late final ScrollController _scrollController;
   bool _showSearchField = false;
-  bool _showScrollToTop = false;
 
   @override
   void initState() {
@@ -45,15 +46,6 @@ class _ProductsViewState extends State<ProductsView> {
     super.dispose();
   }
 
-  void _scrollToTop() {
-    if (!_scrollController.hasClients) return;
-    _scrollController.animateTo(
-      0,
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.easeOutCubic,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
@@ -66,23 +58,8 @@ class _ProductsViewState extends State<ProductsView> {
             return AppScaffold(
               backgroundColor: AppColors.canvasColor,
               safeTop: true,
-              floatingActionButton: _showScrollToTop
-                  ? ElevatedButton(
-                      onPressed: _scrollToTop,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryColor,
-                        foregroundColor: AppColors.whiteColor,
-                        elevation: 4,
-                        shape: const CircleBorder(),
-                        padding: EdgeInsets.all(12.w),
-                        minimumSize: Size(44.w, 44.w),
-                      ),
-                      child: Icon(
-                        Icons.arrow_upward_rounded,
-                        size: 20.sp,
-                      ),
-                    )
-                  : null,
+              floatingActionButton:
+                  ScrollToTopButton(controller: _scrollController),
               endDrawer: ProductsFilterDrawer(
                 current: state.filter,
                 categories: state.categories,
@@ -568,12 +545,8 @@ class _ProductsViewState extends State<ProductsView> {
       builder: (context, favState) {
         return NotificationListener<ScrollNotification>(
           onNotification: (notification) {
-            final pixels = notification.metrics.pixels;
-            final shouldShow = pixels > 300;
-            if (shouldShow != _showScrollToTop) {
-              setState(() => _showScrollToTop = shouldShow);
-            }
-            if (pixels >= notification.metrics.maxScrollExtent - 250) {
+            if (notification.metrics.pixels >=
+                notification.metrics.maxScrollExtent - 250) {
               productsCubit.loadMoreProducts();
             }
             return false;
@@ -590,7 +563,7 @@ class _ProductsViewState extends State<ProductsView> {
                     crossAxisCount: 2,
                     crossAxisSpacing: 12.w,
                     mainAxisSpacing: 14.h,
-                    childAspectRatio: 0.46,
+                    childAspectRatio: 0.52,
                   ),
                   itemBuilder: (context, index) {
                     final product = products[index];
@@ -624,12 +597,7 @@ class _ProductsViewState extends State<ProductsView> {
   }
 
   Widget _buildLoading() {
-    return Center(
-      child: CircularProgressIndicator(
-        color: AppColors.berryColor,
-        strokeWidth: 2.4.w,
-      ),
-    );
+    return AppShimmer.productsGrid();
   }
 
   Widget _buildEmpty() {

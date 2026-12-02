@@ -2,6 +2,7 @@ import 'package:k_code/features/home/data/datasources/home_remote_data_source.da
 import 'package:k_code/features/home/domain/entities/brand_entity.dart';
 import 'package:k_code/features/home/domain/entities/category_entity.dart';
 import 'package:k_code/features/home/domain/entities/faq_entity.dart';
+import 'package:k_code/features/home/domain/entities/preset_routine_entity.dart';
 import 'package:k_code/features/home/domain/entities/product_entity.dart';
 import 'package:k_code/features/home/domain/repositories/home_repository.dart';
 import 'package:k_code/src/core/error/exceptions.dart';
@@ -102,6 +103,57 @@ class HomeRepositoryImpl implements HomeRepository {
     try {
       await remoteDataSource.subscribeNewsletter(email);
       return const Success(true);
+    } on ServerException catch (e) {
+      return Error(Failure(e));
+    } catch (e) {
+      return Error(
+        Failure(ServerException(500, false, e.toString(), null, null)),
+      );
+    }
+  }
+
+  @override
+  Future<Result<List<PresetRoutineEntity>, Failure>> getPresetRoutines() async {
+    try {
+      final response = await remoteDataSource.getPresetRoutines();
+      return Success(response.data ?? <PresetRoutineEntity>[]);
+    } on ServerException catch (e) {
+      return Error(Failure(e));
+    } catch (e) {
+      return Error(
+        Failure(ServerException(500, false, e.toString(), null, null)),
+      );
+    }
+  }
+
+  @override
+  Future<Result<List<PresetRoutineEntity>, Failure>>
+      getMenPresetRoutines() async {
+    try {
+      final response = await remoteDataSource.getMenPresetRoutines();
+      return Success(response.data ?? <PresetRoutineEntity>[]);
+    } on ServerException catch (e) {
+      return Error(Failure(e));
+    } catch (e) {
+      return Error(
+        Failure(ServerException(500, false, e.toString(), null, null)),
+      );
+    }
+  }
+
+  @override
+  Future<Result<PresetRoutineEntity, Failure>> getPresetRoutineDetail(
+    String slug,
+  ) async {
+    try {
+      final response = await remoteDataSource.getPresetRoutineDetail(slug);
+      final routine = response.data;
+      if (routine == null) {
+        return Error(
+          Failure(ServerException(404, false, response.message ?? '', null, null)),
+        );
+      }
+      return Success(routine);
     } on ServerException catch (e) {
       return Error(Failure(e));
     } catch (e) {

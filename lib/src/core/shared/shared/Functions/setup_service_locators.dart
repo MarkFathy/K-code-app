@@ -23,6 +23,9 @@ import 'package:k_code/features/home/domain/usecases/get_announcement_usecase.da
 import 'package:k_code/features/home/domain/usecases/get_best_sellers_usecase.dart';
 import 'package:k_code/features/home/domain/usecases/get_categories_usecase.dart';
 import 'package:k_code/features/home/domain/usecases/get_faqs_usecase.dart';
+import 'package:k_code/features/home/domain/usecases/get_men_preset_routines_usecase.dart';
+import 'package:k_code/features/home/domain/usecases/get_preset_routine_detail_usecase.dart';
+import 'package:k_code/features/home/domain/usecases/get_preset_routines_usecase.dart';
 import 'package:k_code/features/home/domain/usecases/get_special_offers_usecase.dart';
 import 'package:k_code/features/home/domain/usecases/get_top_brands_usecase.dart';
 import 'package:k_code/features/home/domain/usecases/subscribe_newsletter_usecase.dart';
@@ -30,7 +33,9 @@ import 'package:k_code/features/home/presentation/cubit/home_cubit.dart';
 import 'package:k_code/features/products/data/datasources/products_remote_data_source.dart';
 import 'package:k_code/features/products/data/repositories/products_repository_impl.dart';
 import 'package:k_code/features/products/domain/repositories/products_repository.dart';
+import 'package:k_code/features/products/domain/usecases/get_product_details_usecase.dart';
 import 'package:k_code/features/products/domain/usecases/get_products_usecase.dart';
+import 'package:k_code/features/products/presentation/cubit/product_details_cubit.dart';
 import 'package:k_code/features/products/presentation/cubit/products_cubit.dart';
 import 'package:k_code/src/config/res/constants_manager.dart';
 import 'package:k_code/src/core/network/dio_service.dart';
@@ -154,6 +159,21 @@ void setUpHomeDependencies() {
     () => SubscribeNewsletterUseCase(
         ConstantManager.serviceLocator.get<HomeRepository>()),
   );
+  ConstantManager.serviceLocator
+      .registerLazySingleton<GetPresetRoutinesUseCase>(
+    () => GetPresetRoutinesUseCase(
+        ConstantManager.serviceLocator.get<HomeRepository>()),
+  );
+  ConstantManager.serviceLocator
+      .registerLazySingleton<GetMenPresetRoutinesUseCase>(
+    () => GetMenPresetRoutinesUseCase(
+        ConstantManager.serviceLocator.get<HomeRepository>()),
+  );
+  ConstantManager.serviceLocator
+      .registerLazySingleton<GetPresetRoutineDetailUseCase>(
+    () => GetPresetRoutineDetailUseCase(
+        ConstantManager.serviceLocator.get<HomeRepository>()),
+  );
 
   // Cubit
   ConstantManager.serviceLocator.registerFactory<HomeCubit>(
@@ -164,6 +184,10 @@ void setUpHomeDependencies() {
       getCategories: ConstantManager.serviceLocator.get<GetCategoriesUseCase>(),
       getTopBrands: ConstantManager.serviceLocator.get<GetTopBrandsUseCase>(),
       getFaqs: ConstantManager.serviceLocator.get<GetFaqsUseCase>(),
+      getPresetRoutines:
+          ConstantManager.serviceLocator.get<GetPresetRoutinesUseCase>(),
+      getMenPresetRoutines:
+          ConstantManager.serviceLocator.get<GetMenPresetRoutinesUseCase>(),
       getAnnouncement:
           ConstantManager.serviceLocator.get<GetAnnouncementUseCase>(),
       subscribeNewsletterUseCase:
@@ -236,6 +260,11 @@ void setUpProductsDependencies() {
     () => GetProductsUseCase(
         ConstantManager.serviceLocator.get<ProductsRepository>()),
   );
+  ConstantManager.serviceLocator
+      .registerLazySingleton<GetProductDetailsUseCase>(
+    () => GetProductDetailsUseCase(
+        ConstantManager.serviceLocator.get<ProductsRepository>()),
+  );
 
   // Cubit
   ConstantManager.serviceLocator.registerFactory<ProductsCubit>(
@@ -244,6 +273,13 @@ void setUpProductsDependencies() {
       getBrands: ConstantManager.serviceLocator.get<GetTopBrandsUseCase>(),
       getCategories: ConstantManager.serviceLocator.get<GetCategoriesUseCase>(),
       authRepository: ConstantManager.serviceLocator.get<AuthRepository>(),
+    ),
+  );
+  ConstantManager.serviceLocator.registerFactory<ProductDetailsCubit>(
+    () => ProductDetailsCubit(
+      getProductDetails:
+          ConstantManager.serviceLocator.get<GetProductDetailsUseCase>(),
+      getProducts: ConstantManager.serviceLocator.get<GetProductsUseCase>(),
     ),
   );
 }

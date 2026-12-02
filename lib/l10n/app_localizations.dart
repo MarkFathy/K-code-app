@@ -3439,6 +3439,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Apply'**
   String get productsFilterPriceApply;
+
+  /// No description provided for @homeCuratedRoutinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Carefully Selected Routines'**
+  String get homeCuratedRoutinesTitle;
+
+  /// No description provided for @homeCuratedRoutinesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We reviewed every product\'s formula, ingredients, usage, and skin suitability, then grouped the most complementary products into clear routines.'**
+  String get homeCuratedRoutinesSubtitle;
+
+  /// No description provided for @homeMenRoutinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Men\'s Routines'**
+  String get homeMenRoutinesTitle;
+
+  /// No description provided for @homeMenRoutinesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the care closest to your face\'s needs, with lightweight products and simple steps.'**
+  String get homeMenRoutinesSubtitle;
+
+  /// No description provided for @homeExploreRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Routine'**
+  String get homeExploreRoutine;
+
+  /// No description provided for @homeBrowseAllRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse All Routines'**
+  String get homeBrowseAllRoutines;
+
+  /// No description provided for @homeSkinTypesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin types:'**
+  String get homeSkinTypesLabel;
+
+  /// No description provided for @homeMorningLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning:'**
+  String get homeMorningLabel;
+
+  /// No description provided for @homeEveningLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening:'**
+  String get homeEveningLabel;
+
+  /// No description provided for @routineStepsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine Steps'**
+  String get routineStepsLabel;
+
+  /// No description provided for @routineBenefitsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Key Benefits'**
+  String get routineBenefitsLabel;
+
+  /// No description provided for @pdpInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get pdpInStock;
+
+  /// No description provided for @pdpOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock'**
+  String get pdpOutOfStock;
+
+  /// No description provided for @pdpSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get pdpSize;
+
+  /// No description provided for @pdpTexture.
+  ///
+  /// In en, this message translates to:
+  /// **'Texture'**
+  String get pdpTexture;
+
+  /// No description provided for @pdpFragrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Fragrance'**
+  String get pdpFragrance;
+
+  /// No description provided for @pdpOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get pdpOrigin;
+
+  /// No description provided for @pdpBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get pdpBarcode;
+
+  /// No description provided for @pdpSku.
+  ///
+  /// In en, this message translates to:
+  /// **'SKU'**
+  String get pdpSku;
+
+  /// No description provided for @pdpSuitableForSkin.
+  ///
+  /// In en, this message translates to:
+  /// **'Suitable Skin Types'**
+  String get pdpSuitableForSkin;
+
+  /// No description provided for @pdpConcerns.
+  ///
+  /// In en, this message translates to:
+  /// **'Targeted Concerns'**
+  String get pdpConcerns;
+
+  /// No description provided for @pdpWhyKcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Why KCODE Recommends It'**
+  String get pdpWhyKcode;
+
+  /// No description provided for @pdpKeyBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Key Formula Benefits'**
+  String get pdpKeyBenefits;
+
+  /// No description provided for @pdpSensitiveGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensitive Skin Guidance'**
+  String get pdpSensitiveGuidance;
+
+  /// No description provided for @pdpHowToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'How to Use'**
+  String get pdpHowToUse;
+
+  /// No description provided for @pdpIngredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Ingredients'**
+  String get pdpIngredients;
+
+  /// No description provided for @pdpSpecifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Specifications'**
+  String get pdpSpecifications;
+
+  /// No description provided for @pdpFaqs.
+  ///
+  /// In en, this message translates to:
+  /// **'Product FAQs'**
+  String get pdpFaqs;
+
+  /// No description provided for @pdpReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Reviews'**
+  String get pdpReviews;
+
+  /// No description provided for @pdpNoReviewsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet for this product.'**
+  String get pdpNoReviewsYet;
+
+  /// No description provided for @pdpComplementaryRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Your Routine'**
+  String get pdpComplementaryRoutine;
+
+  /// No description provided for @pdpSimilarProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar Products'**
+  String get pdpSimilarProducts;
+
+  /// No description provided for @pdpAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Cart'**
+  String get pdpAddToCart;
+
+  /// No description provided for @pdpAddedToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to cart'**
+  String get pdpAddedToCart;
+
+  /// No description provided for @pdpSoldCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sold'**
+  String pdpSoldCount(Object count);
 }
 
 class _AppLocalizationsDelegate
